@@ -146,8 +146,8 @@ else:
             info_plist={
                 "CFBundleName": "enquete",
                 "CFBundleDisplayName": "enquete",
-                "CFBundleShortVersionString": "0.1.26",
-                "CFBundleVersion": "0.1.26",
+                "CFBundleShortVersionString": "0.1.27",
+                "CFBundleVersion": "0.1.27",
                 "NSHighResolutionCapable": True,
                 "LSMinimumSystemVersion": "12.0",
             },

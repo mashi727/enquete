@@ -91,8 +91,8 @@ else:
             info_plist={
                 "CFBundleName": "enquete-patch",
                 "CFBundleDisplayName": "年齢・性別パッチ",
-                "CFBundleShortVersionString": "0.1.26",
-                "CFBundleVersion": "0.1.26",
+                "CFBundleShortVersionString": "0.1.27",
+                "CFBundleVersion": "0.1.27",
                 "NSHighResolutionCapable": True,
                 "LSMinimumSystemVersion": "12.0",
             },

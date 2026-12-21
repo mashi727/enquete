@@ -43,7 +43,8 @@ def estimate_skew_angle(gray: np.ndarray, max_angle: float = MAX_SKEW_DEG) -> fl
     if lines is None:
         return 0.0
     angs: list[float] = []
-    for x1, y1, x2, y2 in lines[:, 0, :]:
+    # OpenCV 4 は (N, 1, 4)、OpenCV 5 は (N, 4) を返すので、形に依らず (N, 4) にそろえる。
+    for x1, y1, x2, y2 in np.asarray(lines).reshape(-1, 4):
         if x2 == x1:
             continue
         a = float(np.degrees(np.arctan2(y2 - y1, x2 - x1)))

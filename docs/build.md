@@ -13,9 +13,9 @@ GitHub Actions（[`.github/workflows/build.yml`](../.github/workflows/build.yml)
 - **リリース**: `v*` タグを push すると **本体**(`enquete-*`)と **年齢・性別パッチ**(`enquete-patch-*`・ドラッグ&ドロップGUI/`enquete_patch.spec`)が **GitHub Release に添付**されます。
 
 ```bash
-git tag v0.1.26
-git push origin v0.1.26   # → Actions が走り、Release に成果物が付く
-# あるいは: gh release create v0.1.26 --title "enquete v0.1.26" --notes "..."
+git tag v0.1.27
+git push origin v0.1.27   # → Actions が走り、Release に成果物が付く
+# あるいは: gh release create v0.1.27 --title "enquete v0.1.27" --notes "..."
 ```
 
 ## ローカルビルド
