@@ -32,23 +32,18 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v5
 
-      - name: Create venv (Python 3.12)
-        run: uv venv --python 3.12
-
-      # 依存をインストール(lock 非依存・pyproject から直接解決)。
-      # macOS は ocrmac(Apple Vision)が base 依存に含まれる。
+      # 依存は uv.lock に固定された版で入れる(--locked: lock が pyproject と食い違えば失敗)。
+      # 手元で回帰確認した版と同じ版で配布版を作るため。lock 非依存で解決していた頃、
+      # v0.1.26 が OpenCV 5 で作られ位置補正で停止した。Python は .python-version(3.12)。
+      # PyInstaller は dev グループ(既定で入る)。macOS は ocrmac(Apple Vision)が base 依存。
       # Windows は winocr extra(Windows 標準 OCR)も入れる。
       - name: Install deps (macOS)
         if: runner.os == 'macOS'
-        run: |
-          uv pip install -e .
-          uv pip install pyinstaller
+        run: uv sync --locked
 
       - name: Install deps (Windows)
         if: runner.os == 'Windows'
-        run: |
-          uv pip install -e ".[winocr]"
-          uv pip install pyinstaller
+        run: uv sync --locked --extra winocr
 
       # screen-ai ラッパ(locro・MIT)を同梱用に導入。AGPL の PyMuPDF を
       # 引かないよう --no-deps(実行時に必要なのは PIL のみ=base 済み)。
