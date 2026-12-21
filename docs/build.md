@@ -13,9 +13,9 @@ GitHub Actions（[`.github/workflows/build.yml`](../.github/workflows/build.yml)
 - **リリース**: `v*` タグを push すると **本体**(`enquete-*`)と **年齢・性別パッチ**(`enquete-patch-*`・ドラッグ&ドロップGUI/`enquete_patch.spec`)が **GitHub Release に添付**されます。
 
 ```bash
-git tag v0.1.25
-git push origin v0.1.25   # → Actions が走り、Release に成果物が付く
-# あるいは: gh release create v0.1.25 --title "enquete v0.1.25" --notes "..."
+git tag v0.1.26
+git push origin v0.1.26   # → Actions が走り、Release に成果物が付く
+# あるいは: gh release create v0.1.26 --title "enquete v0.1.26" --notes "..."
 ```
 
 ## ローカルビルド
@@ -23,11 +23,11 @@ git push origin v0.1.25   # → Actions が走り、Release に成果物が付�
 CI と同じ Python 3.12 を推奨します（[uv](https://docs.astral.sh/uv/) 利用例）。
 
 ```bash
-uv venv --python 3.12
-uv pip install -e ".[build]"          # Windows で標準OCRも含めるなら ".[build,winocr]"
+uv sync                               # .python-version の 3.12 と dev グループ(PyInstaller)を導入
+                                      # Windows で標準OCRも含めるなら uv sync --extra winocr
 # screen-ai を同梱する場合は locro も導入(AGPL の PyMuPDF を引かないよう --no-deps)
 uv pip install --no-deps "git+https://github.com/sergiocorreia/clv-locro"
-uv run pyinstaller enquete.spec --noconfirm
+uv run --no-sync pyinstaller enquete.spec --noconfirm   # --no-sync: 上で足した locro を消さない
 ```
 
 生成物（`enquete.spec` はプラットフォームで形態を切り替えます）:

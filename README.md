@@ -89,12 +89,6 @@ uv sync --extra screenai     # Chrome screen-ai OCR を併用する場合（Wind
 uv sync --extra winocr       # Windows 標準 OCR を併用する場合（Windows）
 ```
 
-pip の場合:
-
-```bash
-pip install -e .
-```
-
 > **screen-ai について**: `locro` は PyPI 未公開のソース配布で、エンジン本体／モデルは
 > 非再配布です。導入後に `locro download` で手元の Chrome からコピーする必要があります。
 > 配布バイナリ（exe / .app）では `locro` を同梱しており、メニューの
@@ -105,7 +99,7 @@ pip install -e .
 ## 実行
 
 ```bash
-uv run python -m enquete
+uv run enquete
 ```
 
 ## 使い方（標準フロー）
