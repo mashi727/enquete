@@ -52,8 +52,9 @@ uv run --no-sync pyinstaller enquete.spec --noconfirm   # --no-sync: 上で足�
 
 CI 生成物は**コード署名・公証なし**です。
 
-- **macOS**: 初回起動は Gatekeeper に阻まれます。Finder で右クリック →「開く」、
-  または隔離属性を外してください：
+- **macOS**: 初回起動は Gatekeeper に阻まれます。一度開こうとして止められた後、
+  「システム設定」→「プライバシーとセキュリティ」→「このまま開く」を押すか、
+  隔離属性を外してください（macOS 15 以降は、右クリック →「開く」では開けません）：
   ```bash
   xattr -dr com.apple.quarantine /Applications/enquete.app
   ```

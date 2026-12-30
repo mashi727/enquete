@@ -73,7 +73,7 @@ macOS / Windows 向けのスタンドアロン版を配布します。
 - **最新ビルド**: GitHub の *Actions* → *Build binaries* の成果物（Artifacts）からも取得可能。
 
 > ⚠️ バイナリは**コード署名・公証なし**です。
-> - macOS: 初回は Finder で右クリック →「開く」、または `xattr -dr com.apple.quarantine enquete.app`
+> - macOS: 初回は一度開こうとして止められた後、「システム設定」→「プライバシーとセキュリティ」→「このまま開く」。またはターミナルで `enquete.app` のあるフォルダに移り、`xattr -dr com.apple.quarantine enquete.app`（macOS 15 以降は、右クリック →「開く」では開けません）
 > - Windows: SmartScreen の「詳細情報」→「実行」（単一 exe は初回起動の自己展開でやや時間がかかります）
 >
 > ビルド方法・同梱方針は [`docs/build.md`](docs/build.md) を参照してください。
